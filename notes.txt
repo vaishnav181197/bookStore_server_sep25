@@ -1,0 +1,126 @@
+Middlewares:-
+-----------------
+-special functions that can act on requests before
+it hits server. Bcs of this we can use this for
+purposes like security check data conversion etc
+- middleware is a function that has access to the request (req) object, the response (res) object,
+ and the next middleware function in the application's request-response cycle. It acts as an intermediary 
+ layer, or a series of checkpoints, that processes incoming HTTP requests before they reach the final
+  route handler. 
+->Built in Middlewares : json,cors etc
+->User-defined Middleware
+1.create a folder
+2.create a middleware module
+3.define the function with parameters - req,res,next
+
+->Types of Middlewares:-
+1.Application Level Middleware : works over entire app.it will be configured with app instance
+    eg;cors,json etc
+2.Router Specific Middleware : works on a specific route which it configured.Configured into specific routes
+    eg; jwtmiddleware,multer etc
+
+
+=>Router : used to assign routes for individual request handler and helps in configuring it into server app
+=>Nodemon : tool which can automatically detect file changes and restart app
+
+Environment Variables:-
+-----------------------
+-variables which have value where they are only available/accessible in runtime
+-environment variables are defined in .env file
+-it is accessed by using process object[Gobal Object of Node.js]
+-to access environment variables using process we need dotenv package also
+
+MongoDB Integration:-
+--------------------------
+
+->Creating project DB
+
+-Create an account in MongoDb accounts/Atlas
+-login to your account
+-create a new project
+-create a new cluster -> Deploy cluster ->[optional] create db user
+-create database 
+-create a collection[user]->add sample data
+
+->Connect DB/Integrate DB with Express Server
+
+-Create db user[if not created]
+-Go to IP access -> Change IP Address to 0.0.0.0/0[Allow Any]
+-Install Mongoose[ODM] in Express.js server
+-connection code with connection string of mongodb cluster
+-import connect.js file in index.js
+
+=>Models(Mongoose Models):-
+-------------------------------
+-Mongoose model is a class compiled from a Schema definition, providing an interface
+ for interacting with a MongoDB collection to create, read, update, and delete documents.
+ An instance of a model is called a document
+-a model defines structure of a document in a connected collection
+syntax  
+
+    const schemaName=new mongoose.Schema({
+        fieldName:{
+            type:
+            contraints
+        },
+        fieldName:{
+            type:
+            contraints
+        },
+    })
+
+    const modelName=mongoose.model('collectionName',schemaName)
+
+=>Mongoose Queries:
+---------------------
+
+Create :
+    const instance=new model({
+        field:value
+    })
+    instance.save()
+
+Retrieve :
+    model.findOne({filter}) : to fetch single document based on given filter
+
+Update :
+
+Delete :
+
+
+
+
+=>CORS[Cross-Origin Resource Sharing]:-
+---------------------------------------
+-a browser-based security mechanism that uses HTTP headers to allow web applications
+ at one domain (origin) to access resources from a different domain
+-uses middleware provided by cors package
+    npm i cors : to install
+
+    app.use(cors()) : to configure cors in server
+
+
+=>JWT[Json Web Token]:-
+---------------------------
+-A JSON Web Token (JWT) is a secure way to send information between a client and a server.
+ It is mainly used in web applications and APIs to verify users and prevent unauthorized access. 
+ A JWT is JSON data secured with a cryptographic signature.
+-its an authentication mechanism used to provide user with more secure access 
+-creates a random character string while authenticate, and user specific requests uses that string
+for furthor role based access requests
+-uses 'jsonwebtoken' package with node.js
+    npm i jsonwebtoken
+
+jsonwebtoken-> sign() : method used for creating a token
+    sign({payload},secretKey)
+    payload:a piece of data that differentiate a user's token
+    secretKey: a constant value used in token generation and verification
+jsonwebtoken-> verify() : method used for verifying a given token
+    verify(token,secretKey) : returns payload if token is valid
+
+
+=>Multer Middleware:-
+------------------------
+-Multer is a node.js middleware for handling multipart/form-data, 
+which is primarily used for uploading files
+-Install : npm i multer
