@@ -1,5 +1,5 @@
 const books = require('../Models/bookModel')
-const stripe = require('stripe')('sk_test_51TPEI1AsVIyco09IMQM6qeiERZpS6So9GZnjh8rvWUU0iOIongAxucKjd8v2q1rK8W4gaMZCyjObkhyXV7CX3sxS00FAECQ4eD')
+const stripe = require('stripe')(process.env.STRIPE_SECRET)
 
 exports.addBook = async (req, res) => {
     // console.log("Add Book API")
